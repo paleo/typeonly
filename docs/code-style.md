@@ -11,12 +11,11 @@ read_when:
 
 ## Tooling
 
-**Biome** is the formatter and linter (no Prettier, no ESLint). Config lives in the root `biome.json`. Its Markdown formatter is off: `markdownlint-cli2` compacts the Markdown tables instead, with `.markdownlint-cli2.mjs`.
+**Biome** is the formatter and linter (no Prettier, no ESLint), with markdownlint-cli2 for Markdown. Config lives in the root `biome.json`.
 
 ```bash
 npm run lint       # check
 npm run lint:fix   # auto-fix
-npm run lint:md    # Markdown tables only
 ```
 
 ## Formatting Rules

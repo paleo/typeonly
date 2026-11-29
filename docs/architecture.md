@@ -25,7 +25,7 @@ packages/
 └── validator-cli      # @typeonly/validator-cli — CLI for validation
 ```
 
-Tooling at the root: Turbo (task orchestration), Biome (lint + format), Changesets (versioning).
+Tooling at the root: Turbo (task orchestration), Biome (lint + format), markdownlint-cli2 (Markdown), Changesets (versioning).
 
 ## Package Dependency Chain
 
