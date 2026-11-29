@@ -23,7 +23,7 @@ Because `build` depends on `clear`, a build always starts from an empty `dist/`.
 ## Per-package scripts
 
 | Script | Description |
-|---|---|
+| --- | --- |
 | `clear` | Remove `dist/` and `scripts/declarations/` |
 | `tsc` | TypeScript compile |
 | `build` | Clear + compile + bundle `.d.ts` |

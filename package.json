@@ -3,23 +3,24 @@
   "version": "0.0.0",
   "author": "Paroi Team",
   "private": true,
-  "packageManager": "npm@11.3.0",
+  "packageManager": "npm@11.20.0",
   "scripts": {
     "clear": "turbo clear",
     "build": "turbo build",
     "build:force": "turbo build --force",
     "test": "npm run test:workspace && turbo test",
     "test:workspace": "node --test scripts/workspace/*.test.mjs",
-    "lint": "biome check .",
-    "lint:fix": "biome check . --fix",
+    "lint": "biome check . && npm run lint:md",
+    "lint:fix": "biome check . --fix && npm run lint:md -- --fix",
+    "lint:md": "npx -y markdownlint-cli2@0.24.2",
     "changeset": "changeset",
     "changeset:version": "changeset version",
     "docmap": "npx -y alignfirst docmap"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.0.6",
-    "@changesets/cli": "^2.29.5",
-    "turbo": "^2.5.4"
+    "@biomejs/biome": "2.6.9",
+    "@changesets/cli": "^3.1.0",
+    "turbo": "^2.11.13"
   },
   "workspaces": [
     "packages/typeonly",

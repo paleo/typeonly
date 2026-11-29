@@ -11,7 +11,7 @@ read_when:
 
 ## Tooling
 
-**Biome** is the sole formatter and linter (no Prettier, no ESLint). Config lives in the root `biome.json`.
+**Biome** is the formatter and linter (no Prettier, no ESLint), with markdownlint-cli2 for Markdown. Config lives in the root `biome.json`.
 
 ```bash
 npm run lint       # check
@@ -21,7 +21,7 @@ npm run lint:fix   # auto-fix
 ## Formatting Rules
 
 | Rule | Value |
-|---|---|
+| --- | --- |
 | Indent style | Spaces |
 | Indent width | 2 |
 | Line width | 100 |
@@ -60,13 +60,13 @@ const TypeOnlyLexer = (await import("../../antlr-parser/TypeOnlyLexer.js" as str
 ## Key Linter Rules
 
 | Rule | Setting | Notes |
-|---|---|---|
+| --- | --- | --- |
 | `noExplicitAny` | off | `any` is allowed |
 | `noForEach` | off | `.forEach()` is used throughout |
 | `noParameterAssign` | error | Do not reassign function parameters |
 | `noInferrableTypes` | error | Don't annotate types that TS can infer |
 | `noUselessElse` | error | |
-| `useImportExtensions` | error | See above |
+| `useImportExtensions` | error | With `forceJsExtensions`, so the fix proposes `.js`, see above |
 | `noConstantCondition` | off | `while (true)` loops are allowed |
 | `noSwitchDeclarations` | off | |
 | `organizeImports` | off | Biome does not auto-sort imports |

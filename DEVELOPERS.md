@@ -26,10 +26,10 @@ External workspace owners retain responsibility for Git worktree deletion and mu
 ## Everyday commands
 
 | Command | Purpose |
-|---------|---------|
+| --- | --- |
 | `npm run build` | Build all packages in dependency order (Turbo) |
 | `npm test` | Run all tests (Turbo runs build first) |
-| `npm run lint` / `npm run lint:fix` | Check / fix with Biome |
+| `npm run lint` / `npm run lint:fix` | Check / fix with Biome and markdownlint-cli2 |
 | `npm run docmap` | Browse the project documentation |
 | `npx -y alignfirst workspace <command>` | Manage worktree workspaces (`--guide` for the procedures) |
 | `npx -y alignfirst sync` | Publish and retrieve the task plans (`.plans`) |
