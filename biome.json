@@ -8,6 +8,9 @@
   "markdown": {
     "parser": {
       "frontmatter": true
+    },
+    "formatter": {
+      "enabled": false
     }
   },
   "linter": {

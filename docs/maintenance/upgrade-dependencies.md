@@ -26,6 +26,7 @@ The build compiles the sources only: `npm test` runs Vitest, which does not type
 Rules:
 
 - Upgrade every dependency, major versions included. Set each [pinned package](#pinned-packages) back to the latest version of its allowed range before the install.
+- Bump by hand the `markdownlint-cli2` version pinned in the `lint:md` script.
 - Keep a dependency used by several packages at the same version everywhere. `npm-check-updates` skips peer dependencies: align their ranges by hand.
 - Leave the Node and npm versions unchanged: `.nvmrc`, `packageManager`, and the CI configuration.
 - Fix what breaks, in code, configuration or types. Read the migration guide of each new major version.
@@ -46,7 +47,7 @@ The grammar step of `packages/typeonly` runs the ANTLR tool, a Java jar, and the
 ## Biome
 
 - `files.includes` in `biome.json` lists the checked file types: TypeScript, `.mjs` and JSON. A new Biome version that checks more file types by default, as 2.6 did with Markdown and YAML, changes nothing here. When Markdown joins the list, exclude the files that tools write, such as `!**/CHANGELOG.md`, with negated globs.
-- Keep `"markdown": { "parser": { "frontmatter": true } }` in `biome.json`. Without it, Biome would break the YAML front matter of changesets and docs once it checks Markdown.
+- Keep `"markdown": { "parser": { "frontmatter": true }, "formatter": { "enabled": false } }` in `biome.json`. The parser reads the YAML front matter of changesets and docs. The formatter stays off because it pads tables: `lint:md` compacts them instead, with `.markdownlint-cli2.mjs`.
 - Run `npx biome migrate --write` after a Biome upgrade, then `npm run lint:fix`, and review the result.
 
 ## Pinned packages

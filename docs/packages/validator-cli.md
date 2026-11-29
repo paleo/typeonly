@@ -27,7 +27,7 @@ npx @typeonly/validator-cli --rto-module drawing.rto.json -t "Drawing" data.json
 ## Options
 
 | Flag | Alias | Description |
-|---|---|---|
+| --- | --- | --- |
 | `--source` | `-s` | TypeScript definition file (`.d.ts`) |
 | `--source-dir` | | Directory containing definition files |
 | `--source-encoding` | | Encoding for `.d.ts` files (default: `utf8`) |

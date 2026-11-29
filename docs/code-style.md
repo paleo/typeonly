@@ -11,17 +11,18 @@ read_when:
 
 ## Tooling
 
-**Biome** is the sole formatter and linter (no Prettier, no ESLint). Config lives in the root `biome.json`.
+**Biome** is the formatter and linter (no Prettier, no ESLint). Config lives in the root `biome.json`. Its Markdown formatter is off: `markdownlint-cli2` compacts the Markdown tables instead, with `.markdownlint-cli2.mjs`.
 
 ```bash
 npm run lint       # check
 npm run lint:fix   # auto-fix
+npm run lint:md    # Markdown tables only
 ```
 
 ## Formatting Rules
 
 | Rule | Value |
-|---|---|
+| --- | --- |
 | Indent style | Spaces |
 | Indent width | 2 |
 | Line width | 100 |
@@ -60,7 +61,7 @@ const TypeOnlyLexer = (await import("../../antlr-parser/TypeOnlyLexer.js" as str
 ## Key Linter Rules
 
 | Rule | Setting | Notes |
-|---|---|---|
+| --- | --- | --- |
 | `noExplicitAny` | off | `any` is allowed |
 | `noForEach` | off | `.forEach()` is used throughout |
 | `noParameterAssign` | error | Do not reassign function parameters |

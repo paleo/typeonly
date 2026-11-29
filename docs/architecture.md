@@ -80,7 +80,7 @@ TypeScript source (.d.ts — types & interfaces only)
 ### `typeonly` (core)
 
 | Class / File | Responsibility |
-|---|---|
+| --- | --- |
 | `parse-typeonly.ts` | Wires up ANTLR lexer/parser, collects errors, invokes `AstExtractor` |
 | `AstExtractor` | ANTLR listener that builds `TypeOnlyAst` by walking the parse tree |
 | `CommentGrabber` | Extracts doc-comments and standalone comments from the token stream |
@@ -93,14 +93,14 @@ TypeScript source (.d.ts — types & interfaces only)
 ### `@typeonly/loader`
 
 | Class / File | Responsibility |
-|---|---|
+| --- | --- |
 | `Project` | Loads RTO modules (sync or async), resolves imports, builds `Modules` |
 | `ModuleFactory` | Converts `RtoModule` into the loader's `Module` type with resolved references |
 
 ### `@typeonly/validator`
 
 | Class / File | Responsibility |
-|---|---|
+| --- | --- |
 | `Validator` | Walks a type definition tree and checks a JS value against it |
 | `error-message.ts` | Formats human-readable validation error messages |
 
