@@ -13,22 +13,16 @@
 
 ### Install and Build
 
-We need a JVM (Java Virtual Machine) to build the parser because we use [ANTLR](https://www.antlr.org/), which is a Java program. So, at first, install a JVM on your system. The build downloads the ANTLR JAR file into `packages/typeonly/` when it is missing.
-
-In a terminal, open the cloned `typeonly/typeonly/` repository. Then:
+The parser build requires a JVM.
 
 ```sh
-# Install once all Node.js dependencies
-npm install
-mkdir .plans   # local work files; keep an existing plans directory or symlink
+mkdir .plans
 npx -y alignfirst workspace setup
 ```
 
-Workspace setup seeds VS Code settings and runs `npm install` and `npm run build`. It allocates no ports and starts no services. Read `npx -y alignfirst workspace --guide` for lifecycle procedures and [DEVELOPERS.md](DEVELOPERS.md) for the project workflow.
-
-For shared work files, use `npx -y alignfirst plans setup <plans-clone-path>` instead of creating `.plans`. The configured repository folder is `typeonly`. AlignFirst runs on demand without a project dependency; `npm install -g alignfirst` optionally provides the bare command.
-
 ### Development environment
+
+See the [build system](docs/build-system.md) and [testing](docs/testing.md#running-tests) docs.
 
 With VS Code, our recommanded plugins are:
 

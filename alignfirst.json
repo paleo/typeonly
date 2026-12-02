@@ -9,7 +9,6 @@
     }
   },
   "plans": { "repositoryFolder": "typeonly", "autoArchive": true },
-  "developerInstructions": "DEVELOPERS.md",
   "workspace": {
     "sharedDirs": [".local"],
     "gitignoredFiles": [

@@ -4,21 +4,21 @@ summary: How to write and run tests — Vitest setup, test patterns, and convent
 read_when:
   - writing new tests
   - running tests for a specific package
+  - changing workspace preparation or summary scripts
   - understanding test patterns and conventions
 ---
 
 # Testing
 
-## Test Runner
+## Test Runners
 
-All packages use **Vitest** with the `node` environment.
+Package tests use Vitest with the `node` environment. Workspace script tests use the built-in Node.js test runner.
 
 ## Running Tests
 
-```bash
-# All tests across the monorepo (builds first via Turbo)
-npm run test
+From the repository root, `npm test` runs the workspace script tests first, then runs the package suites through Turbo, which handles their build dependencies. Run `npm run test:workspace` to test only the workspace preparation and summary scripts.
 
+```bash
 # Single package
 cd packages/typeonly && npx vitest run
 cd packages/loader && npx vitest run
@@ -28,7 +28,7 @@ cd packages/validator && npx vitest run
 cd packages/typeonly && npm run test:watch
 ```
 
-Tests depend on the `build` task. Turbo handles this automatically from the root, but when running in a single package, make sure it has been built first.
+Build the package before running its tests directly.
 
 ## Test File Organization
 
