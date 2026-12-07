@@ -6,5 +6,5 @@ dist
 /.DS_Store
 .turbo
 .local
-.local-wt
+.data
 .plans
