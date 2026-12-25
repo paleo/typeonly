@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "conventions": {
-    "ticketIdPattern": "^\\d+$",
+    "ticketIdPattern": "^PAR-\\d+$",
     "git": {
       "defaultBranch": "master",
       "branchNameTemplate": "{type}/{TICKET_ID}",
@@ -22,5 +22,8 @@
       { "name": "Build packages", "run": ["npm", "run", "build"] }
     ],
     "summary": { "command": { "run": ["node", "scripts/workspace/summary.mjs"] } }
+  },
+  "assistant": {
+    "newTicket": "tracker"
   }
 }
