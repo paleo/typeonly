@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "conventions": {
-    "ticketIdPattern": "^\\d+$",
+    "ticketIdPattern": "^PAR-\\d+$",
     "git": {
       "defaultBranch": "master",
       "branchNameTemplate": "{type}/{TICKET_ID}",
@@ -22,5 +22,18 @@
       { "name": "Build packages", "run": ["npm", "run", "build"] }
     ],
     "summary": { "command": { "run": ["node", "scripts/workspace/summary.mjs"] } }
+  },
+  "tracker": {
+    "platform": "linear",
+    "cli": "linearp",
+    "scope": "The Linear project `TypeOnly` of the team `PAR`, in the workspace `paroi`. The team has no cycles. Run `linearp issues usage` before the first command. Outside contributors use GitHub issues. To work on one, first create a Linear issue that links to it, and close the GitHub issue through the pull request, with `Closes #<number>` in its description. The Linear board is not public: a public text names a Linear issue by its ID and never links to it.",
+    "statuses": {
+      "todo": "Todo",
+      "inProgress": "In Progress",
+      "review": "In Review"
+    }
+  },
+  "assistant": {
+    "newTicket": "tracker"
   }
 }
