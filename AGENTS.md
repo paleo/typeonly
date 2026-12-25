@@ -13,4 +13,4 @@ Always read before any investigation or work:
 
 ## Project conventions
 
-Omit ticket IDs from commit messages. Without a ticket, name branches `<type>/<slug>`.
+Without a ticket, name branches `<type>/<slug>`.
